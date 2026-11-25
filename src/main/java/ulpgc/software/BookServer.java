@@ -13,11 +13,15 @@ public class BookServer {
     }
 
     private void addBook(String t) {
-        bookList.add(new Book(bookList.size(), t));
+        this.bookList.add(new Book(bookList.size(), t));
     }
 
     private Book getBook(int id) {
-        return bookList.get(id);
+        return this.bookList.get(id);
+    }
+
+    private void modBook(int id, String title) {
+        this.bookList.set(id, new Book(id, title));
     }
 
     public void run() {
@@ -34,6 +38,16 @@ public class BookServer {
                 addBook(title);
                 ctx.status(200).result("Book added");
             });
+
+            config.routes.put("/book", ctx-> {
+                String idStr = ctx.queryParam("id");
+                String title = ctx.queryParam("title");
+                if(idStr == null || idStr.isBlank()) ctx.status(400).result("No id query");
+                if(title == null || title.isBlank()) ctx.status(400).result("No title query");
+                modBook(Integer.parseInt(idStr), title);
+                ctx.status(200).result("Entry modified");
+            });
+
             config.routes.get("/bookCount", ctx->ctx.result(String.format("%d\n", this.bookList.size())));
         }).start(this.port);
     }
