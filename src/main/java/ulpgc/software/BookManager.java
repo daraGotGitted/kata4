@@ -6,7 +6,6 @@ import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.nio.charset.MalformedInputException;
 import java.nio.charset.StandardCharsets;
 
 public class BookManager {
@@ -24,15 +23,16 @@ public class BookManager {
                 request,
                 HttpResponse.BodyHandlers.ofString()
         );
-        System.out.println(res.body());
     }
 
-    public static void postBook(String t, int port) throws IOException, InterruptedException {
+    public static void postBook(String t, String author, int port) throws IOException, InterruptedException {
         String encodedTitle = URLEncoder.encode(t, StandardCharsets.UTF_8);
+        String encodedAuthor = URLEncoder.encode(author, StandardCharsets.UTF_8);
+
         HttpClient client = HttpClient.newHttpClient();
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(String.format("%s:%d/book?title=%s", API_BASE_URL, port, encodedTitle)))
+                .uri(URI.create(String.format("%s:%d/book?title=%s&author=%s", API_BASE_URL, port, encodedTitle, encodedAuthor)))
                 .POST(HttpRequest.BodyPublishers.noBody())
                 .build();
 
@@ -40,15 +40,16 @@ public class BookManager {
                 request,
                 HttpResponse.BodyHandlers.ofString()
         );
-        System.out.println(res.body());
     }
 
-    public static void putBook(String t, int id, int port) throws IOException, InterruptedException {
+    public static void putBook(String t, String author, int id, int port) throws IOException, InterruptedException {
         String encodedTitle = URLEncoder.encode(t, StandardCharsets.UTF_8);
+        String encodedAuthor = URLEncoder.encode(author, StandardCharsets.UTF_8);
+
         HttpClient client = HttpClient.newHttpClient();
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(String.format("%s:%d/book?id=%d&title=%s", API_BASE_URL, port, id, encodedTitle)))
+                .uri(URI.create(String.format("%s:%d/book?id=%d&title=%s&author=%s", API_BASE_URL, port, id, encodedTitle, encodedAuthor)))
                 .PUT(HttpRequest.BodyPublishers.noBody())
                 .build();
 
@@ -56,7 +57,5 @@ public class BookManager {
                 request,
                 HttpResponse.BodyHandlers.ofString()
         );
-        System.out.println(res.body());
     }
-
 }
