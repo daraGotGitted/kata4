@@ -39,8 +39,8 @@ com.google.code.gson 2.15.0<br>
 
 ## Enlace al vídeo explicativo de máximo 7 minutos
 ## Descripción breve de cómo se repitió la kata
-Rep-1: Se implementa soporte para autores
-Rep-2: Se implementa método y endpoint para listar libros por autor
-Rep-3: Se mejora la estructura general del servidor
+Rep-1: Se implementa soporte para autores<br>
+Rep-2: Se implementa método y endpoint para listar libros por autor<br>
+Rep-3: Se mejora la estructura general del servidor<br>
 
 ## Evidencias de verificación o pruebas realizadas
