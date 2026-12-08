@@ -11,7 +11,9 @@ import java.nio.charset.StandardCharsets;
 public class BookManager {
     private static String API_BASE_URL = "http://localhost";
 
-    public static void getBook(int id, int port) throws IOException, InterruptedException {
+    public static void getBook(int id) throws IOException, InterruptedException {
+        int port = BookServer.PORT;
+
         HttpClient client = HttpClient.newHttpClient();
 
         HttpRequest request = HttpRequest.newBuilder()
@@ -25,7 +27,9 @@ public class BookManager {
         );
     }
 
-    public static void postBook(String t, String author, int port) throws IOException, InterruptedException {
+    public static void postBook(String t, String author) throws IOException, InterruptedException {
+        int port = BookServer.PORT;
+
         String encodedTitle = URLEncoder.encode(t, StandardCharsets.UTF_8);
         String encodedAuthor = URLEncoder.encode(author, StandardCharsets.UTF_8);
 
@@ -42,7 +46,8 @@ public class BookManager {
         );
     }
 
-    public static void putBook(String t, String author, int id, int port) throws IOException, InterruptedException {
+    public static void putBook(String t, String author, int id) throws IOException, InterruptedException {
+        int port = BookServer.PORT;
         String encodedTitle = URLEncoder.encode(t, StandardCharsets.UTF_8);
         String encodedAuthor = URLEncoder.encode(author, StandardCharsets.UTF_8);
 

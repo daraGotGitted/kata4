@@ -5,12 +5,10 @@ import com.google.gson.*;
 import java.util.ArrayList;
 
 public class BookServer {
-    private final int port;
+    public static final int PORT = 7070;
     private final ArrayList<Book> bookList = new ArrayList<Book>();
 
-    public BookServer(int port) {
-        this.port = port;
-    }
+    public BookServer() {}
 
     private void addBook(String t, String author) {
         this.bookList.add(new Book(bookList.size(), t, author));
@@ -87,6 +85,6 @@ public class BookServer {
             });
 
             config.routes.get("/bookCount", ctx->ctx.result(String.format("%d\n", this.bookList.size())));
-        }).start(this.port);
+        }).start(this.PORT);
     }
 }
