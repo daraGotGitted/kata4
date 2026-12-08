@@ -47,3 +47,34 @@ Rep-2: Se implementa método y endpoint para listar libros por autor<br>
 Rep-3: Se mejora la estructura general del servidor<br>
 
 ## Evidencias de verificación o pruebas realizadas
+Resultados de pruebas
+
+`curl 'http://localhost:7070/book?id=0'`
+```
+{
+  "id": 0,
+  "title": "La vida desnuda",
+  "author": "Monica Carrillo"
+}
+```
+
+`curl 'http://localhost:7070/author/Monica%20Carrillo'`
+```
+[
+  {
+    "id": 0,
+    "title": "La vida desnuda",
+    "author": "Monica Carrillo"
+  }
+]
+```
+
+`curl 'http://localhost:7070/book?id=999'`
+```
+Couldn't find book
+```
+
+`curl 'http://localhost:7070/author/sdadsd'`
+```
+No books found for author
+```
