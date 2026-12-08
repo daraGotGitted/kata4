@@ -37,6 +37,24 @@ public class BookServer {
                 ctx.status(200).result(gson.toJson(getBook(Integer.parseInt(idStr))));
             });
 
+            config.routes.get("/author/{author}", ctx -> {
+                String author = ctx.pathParam("author");
+                ArrayList<Book>bal = new ArrayList<>();
+                for(Book b : this.bookList) {
+                    if(b.author().equals(author)) {
+                        bal.add(b);
+                    }
+                }
+
+                if(bal.isEmpty()) {
+                    ctx.status(400).result("No books found for author");
+                    return;
+                }
+
+                Gson gson = new GsonBuilder().setPrettyPrinting().create();
+                ctx.status(200).result(gson.toJson(bal));
+            });
+
             config.routes.post("/book", ctx-> {
                 String title = ctx.queryParam("title");
                 String author = ctx.queryParam("author");

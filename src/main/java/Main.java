@@ -9,7 +9,7 @@ public class Main {
         s.run();
         BookManager.postBook("Asesinato en el Orient Express", "Agatha Christie", 7070);
         BookManager.getBook(0, 7070);
-        BookManager.putBook("La vida desnuda", "Mónica Carrillo", 0, 7070);
+        BookManager.putBook("La vida desnuda", "Monica Carrillo", 0, 7070);
         BookManager.getBook(0, 7070);
     }
 }
