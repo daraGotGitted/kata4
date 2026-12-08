@@ -3,6 +3,9 @@
 ## Objetivo de la entrega
 El objetivo de esta kata consiste en la creación de un servidor con Javalin.
 
+## Cómo compilar y ejecutar
+Compilar y ejecutar desde entorno Idea Intellij.
+
 ## Dependencias y versión de JDK
 JDK Version 27
 
